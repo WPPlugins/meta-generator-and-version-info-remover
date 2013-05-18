@@ -6,7 +6,7 @@ Description: This plugin will remove the version information that gets appended 
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajgurudeb.blogspot.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 2.0
+Version: 2.1
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -90,16 +90,10 @@ class Meta_generator_and_version_info_remover {
 $options = get_option('meta_generator_and_version_info_remover_options');
 
 /**
- * Function to make the generator blank. Removes the meta tag in the head also.
- */
-function pkm_remove_wp_version_generator() {
-	return '';
-}
-/**
  * Hook into the generator.
  */
 if( isset($options['pkm_meta_generator_remover_enable_checkbox']) && ($options['pkm_meta_generator_remover_enable_checkbox'] == 1) ) {
-	add_filter('the_generator', 'pkm_remove_wp_version_generator');
+	add_filter( 'the_generator', '__return_null' );
 }
 
 /**
