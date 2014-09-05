@@ -6,7 +6,7 @@ Description: This plugin will remove the version information that gets appended 
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajgurudeb.blogspot.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 2.1
+Version: 2.2
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */

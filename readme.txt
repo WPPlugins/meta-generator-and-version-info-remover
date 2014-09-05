@@ -5,8 +5,8 @@ Author URI: http://pankajgurudeb.blogspot.com
 Donate link: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
-Tested up to: 3.6-beta3
-Stable tag: 2.1
+Tested up to: 4.0
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ This plugin will remove the version info appended to enqueued style and script u
 
 == Description ==
 
-This plugin will remove the version information that gets appended to enqueued style and script urls. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. 
+This plugin will remove the version information that gets appended to enqueued style and script urls. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source.
 
 You can enable/disable each removal options from admin dashboard:
 <ol><li>Remove Meta Generator Tag</li>
@@ -38,6 +38,9 @@ N/A.
 N/A.
 
 == Changelog ==
+
+= 2.2 =
+* Updated: WordPress Tested Upto Info. WordPress 4.0 supported.
 
 = 2.1 =
 * Updated: Generator Remover Filter.
