@@ -5,8 +5,8 @@ Author URI: http://pankajgurudeb.blogspot.com
 Donate link: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
-Tested up to: 4.0
-Stable tag: 3.0
+Tested up to: 4.3
+Stable tag: 3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ You can enable/disable each removal options from admin dashboard:
 <ol><li>Remove Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
-<li><b>Exclude files from version info removal process (by providing comma separated file names)</b></li></ol>
+<li>Exclude files from version info removal process (by providing comma separated file names)</li></ol>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
@@ -49,6 +49,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 3.1 =
+* Code updated: Support for servers running PHP 5.3 or less added. Version 3.0 used a code that was supported only for PHP 5.4+. This has been modified to support all servers.
 
 = 3.0 =
 * Feature enhancement: Exclude files from version info removal process (by providing comma separated file names).

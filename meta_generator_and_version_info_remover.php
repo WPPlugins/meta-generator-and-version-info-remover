@@ -6,7 +6,7 @@ Description: This plugin will remove the version information that gets appended 
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajgurudeb.blogspot.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 3.0
+Version: 3.1
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -108,7 +108,8 @@ if( isset($options['pkm_meta_generator_remover_enable_checkbox']) && ($options['
  *  remove wp version param from any enqueued scripts (using wp_enqueue_script()) or styles (using wp_enqueue_style()). But first check the list of user defined excluded CSS/JS files... Those files will be skipped and version information will be kept.
  */
 function pkm_remove_appended_version_script_style( $target_url ) {
-	$filename = explode('?', basename($target_url))[0];
+	$filename_arr = explode('?', basename($target_url));
+	$filename = $filename_arr[0];
 	global $exclude_files_arr, $exclude_file_list;
 	// first check the list of user defined excluded CSS/JS files
 	if (!in_array(trim($filename), $exclude_files_arr)) {
