@@ -6,7 +6,7 @@ Description: This plugin will remove the version information that gets appended 
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajgurudeb.blogspot.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 3.1
+Version: 3.2
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -28,7 +28,7 @@ class Meta_generator_and_version_info_remover {
 		add_options_page('Meta Generator and Version Info Remover', 'Meta Generator and Version Info Remover', 'administrator', __FILE__, array('Meta_generator_and_version_info_remover','pkm_display_options_page'));		
 	}
 	
-	public function pkm_display_options_page() {
+	public static function pkm_display_options_page() {
 		?>
 		<div class="wrap">
 			<?php screen_icon(); ?>
@@ -86,15 +86,18 @@ class Meta_generator_and_version_info_remover {
 	
 	public function pkm_version_info_remover_script_exclude_css() {
 		?>
-		<textarea placeholder="Enter comma separated list of file names (Stylesheet/Script files) to exclude them from version removal process. Version info will be kept for these files." name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_exclude_css]" rows="7" cols="60" style="resize:none;"><?php echo $this->options['pkm_version_info_remover_script_exclude_css'] ; ?></textarea>
+		<textarea placeholder="Enter comma separated list of file names (Stylesheet/Script files) to exclude them from version removal process. Version info will be kept for these files." name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_exclude_css]" rows="7" cols="60" style="resize:none;"><?php if (isset($this->options['pkm_version_info_remover_script_exclude_css'])) { echo $this->options['pkm_version_info_remover_script_exclude_css']; } ?></textarea>
 		<?php 		
 	}
 	
 }
 
 $options = get_option('meta_generator_and_version_info_remover_options');
-
-$exclude_file_list = $options['pkm_version_info_remover_script_exclude_css'];
+if( isset($options['pkm_version_info_remover_script_exclude_css']) ) {
+    $exclude_file_list = $options['pkm_version_info_remover_script_exclude_css'];
+} else {
+    $exclude_file_list = '';
+}
 $exclude_files_arr = array_map('trim', explode(',', $exclude_file_list));
 
 /**
@@ -139,7 +142,8 @@ add_filter('script_loader_src', 'pkm_remove_appended_version_script_style', 2000
 add_action('admin_menu', 'pkm_meta_generator_add_options_page_function');
 
 function pkm_meta_generator_add_options_page_function() {
-	Meta_generator_and_version_info_remover::pkm_add_menu_page();
+    $object = new Meta_generator_and_version_info_remover();
+    $object->pkm_add_menu_page();
 }
 
 

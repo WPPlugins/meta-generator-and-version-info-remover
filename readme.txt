@@ -6,7 +6,7 @@ Donate link: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-versio
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
 Tested up to: 4.3
-Stable tag: 3.1
+Stable tag: 3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 3.2 =
+* Code updated to eliminate any PHP Notices and to meet PHP Strict Standards requirements.
 
 = 3.1 =
 * Code updated: Support for servers running PHP 5.3 or less added. Version 3.0 used a code that was supported only for PHP 5.4+. This has been modified to support all servers.
