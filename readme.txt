@@ -1,12 +1,12 @@
 === Meta Generator and Version Info Remover ===
 Contributors: gurudeb
 Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
-Author URI: http://pankajgurudeb.blogspot.com
-Donate link: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
+Author URI: http://www.pankajmondal.com
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
-Tested up to: 4.3
-Stable tag: 3.2
+Tested up to: 4.9
+Stable tag: 3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 3.3 =
+* Updated: Data persistence logic on plugin re-activation hook.
 
 = 3.2 =
 * Code updated to eliminate any PHP Notices and to meet PHP Strict Standards requirements.
