@@ -6,7 +6,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 3.3
+Stable tag: 3.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ You can enable/disable each removal options from admin dashboard:
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
 Dashboard > Settings > Meta Generator and Version Info Remover
+
+This plugin is trusted since 2013.
+
+If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS">donate</a>.
 
 == Installation ==
 
@@ -49,6 +53,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 3.4 =
+* Refactoring and improvements.
 
 = 3.3 =
 * Updated: Data persistence logic on plugin re-activation hook.
