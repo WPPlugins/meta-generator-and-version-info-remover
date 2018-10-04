@@ -6,7 +6,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 4.0
+Stable tag: 4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,12 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 4.1 =
+* German language translations added.
+* Spanish language translations added.
+* French language translations added.
+* Italian language translations added.
 
 = 4.0 =
 * i18n support related changes.

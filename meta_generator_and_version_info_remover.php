@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://www.pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 4.0
+Version: 4.1
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
