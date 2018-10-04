@@ -3,10 +3,11 @@
 Plugin Name: Meta Generator and Version Info Remover
 Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
 Description: This plugin will remove the version information that gets appended to enqueued style and script URLs. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. But always remember to keep your WordPress updated.
+Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://www.pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 3.4
+Version: 4.0
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -22,7 +23,7 @@ class Meta_generator_and_version_info_remover {
     }
 
     public function pkm_add_menu_page() {
-        add_options_page('Meta Generator and Version Info Remover', 'Meta Generator and Version Info Remover', 'administrator', __FILE__, array('Meta_generator_and_version_info_remover','pkm_display_options_page'));
+        add_options_page(__('Meta Generator and Version Info Remover', 'meta-generator-and-version-info-remover'), __('Meta Generator and Version Info Remover', 'meta-generator-and-version-info-remover'), 'administrator', __FILE__, array('Meta_generator_and_version_info_remover','pkm_display_options_page'));
     }
 
     public static function pkm_display_options_page() {
@@ -44,9 +45,9 @@ class Meta_generator_and_version_info_remover {
                     </p>
                     <!-- Donation link -->
                     <p>
-                        <a style="text-decoration: none; font-size: 16px; font-weight: bold;" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank"><img src="<?php echo plugins_url('icons/paypal.png', __FILE__) ?>" alt="Donate" /> <?php _e('Support development of this plugin &gt;', 'meta-generator-and-version-info-remover') ?></a>
+                        <a style="text-decoration: none; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center;" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank"><img src="<?php echo plugins_url('icons/paypal.png', __FILE__) ?>" alt="Donate" /> <?php _e('Support development of this plugin &gt;', 'meta-generator-and-version-info-remover') ?></a>
                     </p>
-                    <p><?php _e('You can enter any amount you want for donation', 'meta-generator-and-version-info-remover'); ?></p>
+                    <p><?php _e('You can donate any amount you want', 'meta-generator-and-version-info-remover'); ?></p>
                 </div>
                 <p class="submit">
                     <input name="submit" type="submit" class="button-primary" value="<?php _e('Save changes', 'meta-generator-and-version-info-remover'); ?>" />
@@ -58,12 +59,12 @@ class Meta_generator_and_version_info_remover {
 
     public function pkm_register_settings_and_fields() {
         register_setting('meta_generator_and_version_info_remover_options', 'meta_generator_and_version_info_remover_options');
-        add_settings_section('pkm_meta_generator_remover_section', 'Meta Generator Remover Settings', array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
-        add_settings_field('pkm_meta_generator_remover_enable_checkbox', 'Remove Meta Generator Tag', array($this, 'pkm_meta_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
-        add_settings_section('pkm_meta_generator_and_version_info_remover_section', 'Version Info Remover Settings', array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
-        add_settings_field('pkm_version_info_remover_style_checkbox', 'Remove Version from Stylesheet (CSS files)', array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
-        add_settings_field('pkm_version_info_remover_script_checkbox', 'Remove Version from Script (JS files)', array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
-        add_settings_field('pkm_version_info_remover_script_exclude_css', 'Enter Stylesheet/Script file names to exclude from version removal (comma separated list)', array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
+        add_settings_section('pkm_meta_generator_remover_section', __('Meta Generator Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
+        add_settings_field('pkm_meta_generator_remover_enable_checkbox', __('Remove meta generator tag', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
+        add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
+        add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
+        add_settings_field('pkm_version_info_remover_script_exclude_css', __('Enter CSS/JS file names to exclude from version removal (comma separated list)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
     }
     
     public function pkm_meta_generator_and_version_info_remover_callback() {
@@ -90,7 +91,7 @@ class Meta_generator_and_version_info_remover {
 
     public function pkm_version_info_remover_script_exclude_css() {
         ?>
-        <textarea placeholder="Enter comma separated list of file names (Stylesheet/Script files) to exclude them from version removal process. Version info will be kept for these files." name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_exclude_css]" rows="7" cols="60" style="resize:none;"><?php if (isset($this->options['pkm_version_info_remover_script_exclude_css'])) { echo $this->options['pkm_version_info_remover_script_exclude_css']; } ?></textarea>
+        <textarea placeholder="<?php _e('Enter comma separated list of file names (CSS/JS files) to exclude them from version removal process. Version info will be kept for these files.', 'meta-generator-and-version-info-remover'); ?>" name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_exclude_css]" rows="7" cols="60" style="resize:none;"><?php if (isset($this->options['pkm_version_info_remover_script_exclude_css'])) { echo $this->options['pkm_version_info_remover_script_exclude_css']; } ?></textarea>
         <?php
     }
 }
@@ -183,4 +184,8 @@ function meta_generator_and_version_info_remover_set_plugin_meta($links, $file) 
 }
 
 add_filter( 'plugin_row_meta', 'meta_generator_and_version_info_remover_set_plugin_meta', 10, 2 );
-?>
+
+add_action('plugins_loaded', 'meta_generator_and_version_info_remover_load_textdomain');
+function meta_generator_and_version_info_remover_load_textdomain() {
+    load_plugin_textdomain( 'meta-generator-and-version-info-remover', false, dirname( plugin_basename(__FILE__) ) . '/lang/' );
+}
