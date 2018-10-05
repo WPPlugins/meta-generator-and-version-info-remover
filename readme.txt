@@ -3,10 +3,10 @@ Contributors: gurudeb, alex83web
 Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
 Author URI: http://www.pankajmondal.com
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 4.1
+Stable tag: 4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,19 +14,32 @@ This plugin will remove the version info appended to enqueued style and script u
 
 == Description ==
 
-This plugin will remove the version information that gets appended to enqueued style and script urls. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. Option available to selectively exclude any style or script file from version info removal process.
+This plugin will remove the version information that gets appended to enqueued style and script URLs. It will also remove the Meta Generator tag in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. Option available to selectively exclude any style or script file from version info removal process.
 
 You can enable/disable each removal options from admin dashboard:
-<ol><li>Remove Meta Generator Tag</li>
+<ul><li>Remove Meta Generator Tag</li>
+<li>Remove WPML (WordPress Multilingual Plugin) Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
-<li>Exclude files from version info removal process (by providing comma separated file names)</li></ol>
+<li>Exclude files from version info removal process (by providing comma separated file names)</li></ul>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
 Dashboard > Settings > Meta Generator and Version Info Remover
 
 This plugin is trusted since 2013.
+
+Language translations:
+
+Following languages are supported currently:
+<ul>
+<li>English</li>
+<li>Italian</li>
+<li>Spanish</li>
+<li>French</li>
+<li>German</li></ul>
+
+If you want to help with translations please provide localized file in your language. Use the template file (.pot) inside the 'lang' folder, and contact me via Support forum once your localization is ready.
 
 If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank">donate</a>.
 
@@ -54,30 +67,33 @@ Not at all! It will cause no problem with WordPress update process.
 
 == Changelog ==
 
+= 4.2 =
+* Added: WPML (WordPress Multilingual Plugin) Generator Removal.
+
 = 4.1 =
-* German language translations added.
-* Spanish language translations added.
-* French language translations added.
-* Italian language translations added.
+* Added: German language translations.
+* Added: Spanish language translations.
+* Added: French language translations.
+* Added: Italian language translations.
 
 = 4.0 =
-* i18n support related changes.
+* Added: i18n (Internationalization) support.
 
 = 3.4 =
-* Refactoring and improvements.
+* Updated: Refactoring and improvements.
 
 = 3.3 =
 * Updated: Data persistence logic on plugin re-activation hook.
 
 = 3.2 =
-* Code updated to eliminate any PHP Notices and to meet PHP Strict Standards requirements.
+* Updated: Eliminate any PHP Notices and to meet PHP Strict Standards requirements.
 
 = 3.1 =
-* Code updated: Support for servers running PHP 5.3 or less added. Version 3.0 used a code that was supported only for PHP 5.4+. This has been modified to support all servers.
+* Updated: Support for servers running PHP 5.3 or less added. Version 3.0 used a code that was supported only for PHP 5.4+. This has been modified to support all servers.
 
 = 3.0 =
-* Feature enhancement: Exclude files from version info removal process (by providing comma separated file names).
-* Screenshots added
+* Updated: Feature enhancement - Exclude files from version info removal process (by providing comma separated file names).
+* Added: Screenshots
 
 = 2.2 =
 * Updated: WordPress Tested Upto Info. WordPress 4.0 supported.

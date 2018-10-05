@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://www.pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator
-Version: 4.1
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag
+Version: 4.2
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -61,6 +61,7 @@ class Meta_generator_and_version_info_remover {
         register_setting('meta_generator_and_version_info_remover_options', 'meta_generator_and_version_info_remover_options');
         add_settings_section('pkm_meta_generator_remover_section', __('Meta Generator Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_meta_generator_remover_enable_checkbox', __('Remove meta generator tag', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_wpml_generator_remover_enable_checkbox', __('Remove WPML generator tag (Applicable if WordPress Multilingual Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_wpml_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
@@ -74,6 +75,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_meta_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_meta_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_meta_generator_remover_enable_checkbox'] ); ?> />
+        <?php 
+    }
+
+    public function pkm_wpml_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_wpml_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_wpml_generator_remover_enable_checkbox'] ); ?> />
         <?php 
     }
 
@@ -108,6 +115,21 @@ $exclude_files_arr = array_map('trim', explode(',', $exclude_file_list));
  */
 if( isset($options['pkm_meta_generator_remover_enable_checkbox']) && ($options['pkm_meta_generator_remover_enable_checkbox'] == 1) ) {
     add_filter( 'the_generator', '__return_null' );
+}
+
+/**
+ * Hook into the WPML generator.
+ */
+if( isset($options['pkm_wpml_generator_remover_enable_checkbox']) && ($options['pkm_wpml_generator_remover_enable_checkbox'] == 1) ) {
+    if ( !empty ( $GLOBALS['sitepress'] ) ) {
+        function remove_wpml_generator() {
+            remove_action(
+                current_filter(),
+                array ( $GLOBALS['sitepress'], 'meta_generator_tag' )
+            );
+        }
+        add_action( 'wp_head', 'remove_wpml_generator', 0 );
+    }
 }
 
 /**
@@ -159,11 +181,12 @@ function meta_generator_and_version_info_remover_defaults() {
     $current_options = get_option('meta_generator_and_version_info_remover_options');
     $defaults = array(
         'pkm_meta_generator_remover_enable_checkbox'            => 1,
+        'pkm_wpml_generator_remover_enable_checkbox'            => 1,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' )
     );
-    
+
     if( is_admin() ) {
         update_option( 'meta_generator_and_version_info_remover_options', $defaults );
     }
