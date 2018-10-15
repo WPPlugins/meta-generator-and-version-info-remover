@@ -3,10 +3,10 @@ Contributors: gurudeb, alex83web
 Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
 Author URI: http://www.pankajmondal.com
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 4.2
+Stable tag: 4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,8 +17,9 @@ This plugin will remove the version info appended to enqueued style and script u
 This plugin will remove the version information that gets appended to enqueued style and script URLs. It will also remove the Meta Generator tag in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. Option available to selectively exclude any style or script file from version info removal process.
 
 You can enable/disable each removal options from admin dashboard:
-<ul><li>Remove Meta Generator Tag</li>
-<li>Remove WPML (WordPress Multilingual Plugin) Generator Tag</li>
+<ul><li>Remove WordPress Meta Generator Tag</li>
+<li>Remove WPML (WordPress Multilingual Plugin) Meta Generator Tag</li>
+<li>Remove Slider Revolution Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li></ul>
@@ -41,7 +42,7 @@ Following languages are supported currently:
 
 If you want to help with translations please provide localized file in your language. Use the template file (.pot) inside the 'lang' folder, and contact me via Support forum once your localization is ready.
 
-If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank">donate</a>.
+If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank"><strong>Donate</strong></a>.
 
 == Installation ==
 
@@ -66,6 +67,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 4.3 =
+* Added: Slider Revolution Generator Removal.
 
 = 4.2 =
 * Added: WPML (WordPress Multilingual Plugin) Generator Removal.
