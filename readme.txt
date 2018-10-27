@@ -1,12 +1,12 @@
 === Meta Generator and Version Info Remover ===
 Contributors: gurudeb, alex83web
 Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
-Author URI: http://www.pankajmondal.com
+Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator
 Requires at least: 3.0
-Tested up to: 4.9
-Stable tag: 4.3
+Tested up to: 5.0
+Stable tag: 4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ You can enable/disable each removal options from admin dashboard:
 <ul><li>Remove WordPress Meta Generator Tag</li>
 <li>Remove WPML (WordPress Multilingual Plugin) Meta Generator Tag</li>
 <li>Remove Slider Revolution Meta Generator Tag</li>
+<li>Remove Visual Composer / WPBakery Page Builder Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li></ul>
@@ -68,11 +69,14 @@ Not at all! It will cause no problem with WordPress update process.
 
 == Changelog ==
 
+= 4.4 =
+* Added: Visual Composer / WPBakery Page Builder Meta Generator Removal.
+
 = 4.3 =
-* Added: Slider Revolution Generator Removal.
+* Added: Slider Revolution Meta Generator Removal.
 
 = 4.2 =
-* Added: WPML (WordPress Multilingual Plugin) Generator Removal.
+* Added: WPML (WordPress Multilingual Plugin) Meta Generator Removal.
 
 = 4.1 =
 * Added: German language translations.

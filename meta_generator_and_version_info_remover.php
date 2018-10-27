@@ -5,9 +5,9 @@ Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version
 Description: This plugin will remove the version information that gets appended to enqueued style and script URLs. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. But always remember to keep your WordPress updated.
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
-Author URI: http://www.pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag
-Version: 4.3
+Author URI: http://pankajmondal.com
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator
+Version: 4.4
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -63,6 +63,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_meta_generator_remover_enable_checkbox', __('Remove WordPress default meta generator tag', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_wpml_generator_remover_enable_checkbox', __('Remove WPML generator tag (Applicable if WordPress Multilingual Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_wpml_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_revslider_generator_remover_enable_checkbox', __('Remove Slider Revolution generator tag (Applicable if Slider Revolution Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_revslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_visual_composer_generator_remover_enable_checkbox', __('Remove Visual Composer generator tag (Applicable if Visual Composer / WPBakery Page Builder Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_visual_composer_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
@@ -91,6 +92,12 @@ class Meta_generator_and_version_info_remover {
         <?php 
     }
 
+    public function pkm_visual_composer_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_visual_composer_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_visual_composer_generator_remover_enable_checkbox'] ); ?> />
+        <?php 
+    }
+
     public function pkm_version_info_remover_style_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_style_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_version_info_remover_style_checkbox'] ); ?> />
@@ -112,7 +119,7 @@ class Meta_generator_and_version_info_remover {
 
 $options = get_option('meta_generator_and_version_info_remover_options');
 $exclude_file_list = '';
-if( isset($options['pkm_version_info_remover_script_exclude_css']) ) {
+if ( isset($options['pkm_version_info_remover_script_exclude_css']) ) {
     $exclude_file_list = $options['pkm_version_info_remover_script_exclude_css'];
 }
 $exclude_files_arr = array_map('trim', explode(',', $exclude_file_list));
@@ -120,14 +127,14 @@ $exclude_files_arr = array_map('trim', explode(',', $exclude_file_list));
 /**
  * Hook into the WordPress default generator.
  */
-if( isset($options['pkm_meta_generator_remover_enable_checkbox']) && ($options['pkm_meta_generator_remover_enable_checkbox'] == 1) ) {
+if ( isset($options['pkm_meta_generator_remover_enable_checkbox']) && ($options['pkm_meta_generator_remover_enable_checkbox'] == 1) ) {
     add_filter( 'the_generator', '__return_null' );
 }
 
 /**
  * Hook into the WPML generator.
  */
-if( isset($options['pkm_wpml_generator_remover_enable_checkbox']) && ($options['pkm_wpml_generator_remover_enable_checkbox'] == 1) ) {
+if ( isset($options['pkm_wpml_generator_remover_enable_checkbox']) && ($options['pkm_wpml_generator_remover_enable_checkbox'] == 1) ) {
     if ( !empty ( $GLOBALS['sitepress'] ) ) {
         function remove_wpml_generator() {
             remove_action(
@@ -142,11 +149,23 @@ if( isset($options['pkm_wpml_generator_remover_enable_checkbox']) && ($options['
 /**
  * Hook into the Slider Revolution generator.
  */
-if( isset($options['pkm_revslider_generator_remover_enable_checkbox']) && ($options['pkm_revslider_generator_remover_enable_checkbox'] == 1) ) {
+if ( isset($options['pkm_revslider_generator_remover_enable_checkbox']) && ($options['pkm_revslider_generator_remover_enable_checkbox'] == 1) ) {
     function remove_revslider_meta_tag() {
         return '';
     }
     add_filter( 'revslider_meta_generator', 'remove_revslider_meta_tag' );
+}
+
+/**
+ * Hook into the Visual Composer / WPBakery Page Builder generator.
+ */
+if ( isset($options['pkm_visual_composer_generator_remover_enable_checkbox']) && ($options['pkm_visual_composer_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('init', 'visual_composer_generator_remover_fn', 100);
+    function visual_composer_generator_remover_fn() {
+        if ( class_exists( 'Vc_Manager' ) || class_exists( 'Vc_Base' ) ) {
+            remove_action('wp_head', array(visual_composer(), 'addMetaData'));
+        }
+    }
 }
 
 /**
@@ -159,7 +178,7 @@ function pkm_remove_appended_version_script_style( $target_url ) {
     // first check the list of user defined excluded CSS/JS files
     if (!in_array(trim($filename), $exclude_files_arr)) {
         /* check if "ver=" argument exists in the url or not */
-        if(strpos( $target_url, 'ver=' )) {
+        if (strpos( $target_url, 'ver=' )) {
             $target_url = remove_query_arg( 'ver', $target_url );
         }
     }
@@ -170,14 +189,14 @@ function pkm_remove_appended_version_script_style( $target_url ) {
  * Priority set to 20000. Higher numbers correspond with later execution.
  * Hook into the style loader and remove the version information.
  */
-if( isset($options['pkm_version_info_remover_style_checkbox']) && ($options['pkm_version_info_remover_style_checkbox'] == 1) ) {
+if ( isset($options['pkm_version_info_remover_style_checkbox']) && ($options['pkm_version_info_remover_style_checkbox'] == 1) ) {
     add_filter('style_loader_src', 'pkm_remove_appended_version_script_style', 20000);
 }
 
 /**
  * Hook into the script loader and remove the version information.
  */
-if( isset($options['pkm_version_info_remover_script_checkbox']) && ($options['pkm_version_info_remover_script_checkbox'] == 1) ) {
+if ( isset($options['pkm_version_info_remover_script_checkbox']) && ($options['pkm_version_info_remover_script_checkbox'] == 1) ) {
     add_filter('script_loader_src', 'pkm_remove_appended_version_script_style', 20000);
 }
 
@@ -200,12 +219,13 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_meta_generator_remover_enable_checkbox'            => 1,
         'pkm_wpml_generator_remover_enable_checkbox'            => 1,
         'pkm_revslider_generator_remover_enable_checkbox'       => 1,
+        'pkm_visual_composer_generator_remover_enable_checkbox' => 1,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' )
     );
 
-    if( is_admin() ) {
+    if ( is_admin() ) {
         update_option( 'meta_generator_and_version_info_remover_options', $defaults );
     }
 }
