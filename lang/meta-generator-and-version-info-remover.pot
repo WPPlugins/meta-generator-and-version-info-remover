@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Meta Generator and Version Info Remover\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-10-04 08:04+0000\n"
+"POT-Creation-Date: 2018-10-28 08:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,13 +14,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/"
 
-#: meta_generator_and_version_info_remover.php:94
+#: meta_generator_and_version_info_remover.php:115
 msgid ""
 "Enter comma separated list of file names (CSS/JS files) to exclude them from "
 "version removal process. Version info will be kept for these files."
 msgstr ""
 
-#: meta_generator_and_version_info_remover.php:67
+#: meta_generator_and_version_info_remover.php:70
 msgid ""
 "Enter CSS/JS file names to exclude from version removal (comma separated "
 "list)"
@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 
 #. Author URI of the plugin
-msgid "http://www.pankajmondal.com"
+msgid "http://pankajmondal.com"
 msgstr ""
 
 #. Name of the plugin
@@ -57,16 +57,34 @@ msgstr ""
 msgid "Rate and review this plugin &gt;"
 msgstr ""
 
-#: meta_generator_and_version_info_remover.php:63
-msgid "Remove meta generator tag"
+#: meta_generator_and_version_info_remover.php:65
+msgid ""
+"Remove Slider Revolution generator tag (Applicable if Slider Revolution "
+"Plugin is used)"
 msgstr ""
 
-#: meta_generator_and_version_info_remover.php:66
+#: meta_generator_and_version_info_remover.php:69
 msgid "Remove version from script (JS files)"
 msgstr ""
 
-#: meta_generator_and_version_info_remover.php:65
+#: meta_generator_and_version_info_remover.php:68
 msgid "Remove version from stylesheet (CSS files)"
+msgstr ""
+
+#: meta_generator_and_version_info_remover.php:66
+msgid ""
+"Remove Visual Composer generator tag (Applicable if Visual Composer / "
+"WPBakery Page Builder Plugin is used)"
+msgstr ""
+
+#: meta_generator_and_version_info_remover.php:63
+msgid "Remove WordPress default meta generator tag"
+msgstr ""
+
+#: meta_generator_and_version_info_remover.php:64
+msgid ""
+"Remove WPML generator tag (Applicable if WordPress Multilingual Plugin is "
+"used)"
 msgstr ""
 
 #: meta_generator_and_version_info_remover.php:53
@@ -94,7 +112,7 @@ msgstr ""
 msgid "Trusted since 2013"
 msgstr ""
 
-#: meta_generator_and_version_info_remover.php:64
+#: meta_generator_and_version_info_remover.php:67
 msgid "Version Info Remover Settings"
 msgstr ""
 

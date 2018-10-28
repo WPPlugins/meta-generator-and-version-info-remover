@@ -2,10 +2,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Meta Generator and Version Info Remover\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-10-04 08:04+0000\n"
-"PO-Revision-Date: 2018-10-04 10:08+0200\n"
+"POT-Creation-Date: 2018-10-28 08:45+0000\n"
+"PO-Revision-Date: 2018-10-28 09:55+0100\n"
 "Last-Translator: Passionlab <gestioneweb@passionlab.com>\n"
-"Language-Team: French (France)\n"
+"Language-Team: \n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "MIME-Version: 1.0\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.1.1\n"
 
-#: meta_generator_and_version_info_remover.php:94
+#: meta_generator_and_version_info_remover.php:115
 msgid ""
 "Enter comma separated list of file names (CSS/JS files) to exclude them from "
 "version removal process. Version info will be kept for these files."
@@ -22,7 +22,7 @@ msgstr ""
 "js) pour les exclure du processus de suppression de version. Les "
 "informations de version seront conservées pour ces fichiers."
 
-#: meta_generator_and_version_info_remover.php:67
+#: meta_generator_and_version_info_remover.php:70
 msgid ""
 "Enter CSS/JS file names to exclude from version removal (comma separated "
 "list)"
@@ -39,8 +39,8 @@ msgstr ""
 "Remover.html"
 
 #. Author URI of the plugin
-msgid "http://www.pankajmondal.com"
-msgstr "http://www.pankajmondal.com"
+msgid "http://pankajmondal.com"
+msgstr "http://pankajmondal.com"
 
 #. Name of the plugin
 #: meta_generator_and_version_info_remover.php:26
@@ -63,17 +63,41 @@ msgstr "Pankaj Kumar Mondal"
 msgid "Rate and review this plugin &gt;"
 msgstr "Note et revue de ce plugin &gt;"
 
-#: meta_generator_and_version_info_remover.php:63
-msgid "Remove meta generator tag"
-msgstr "Supprimer la balise Meta Generator"
+#: meta_generator_and_version_info_remover.php:65
+msgid ""
+"Remove Slider Revolution generator tag (Applicable if Slider Revolution "
+"Plugin is used)"
+msgstr ""
+"Supprimer la balise du générateur Slider Revolution (applicable si le plug-"
+"in Slider Revolution est utilisé)"
 
-#: meta_generator_and_version_info_remover.php:66
+#: meta_generator_and_version_info_remover.php:69
 msgid "Remove version from script (JS files)"
 msgstr "Supprimer la version du script (fichiers JS)"
 
-#: meta_generator_and_version_info_remover.php:65
+#: meta_generator_and_version_info_remover.php:68
 msgid "Remove version from stylesheet (CSS files)"
 msgstr "Supprimer la version de StyleSheet (fichiers CSS)"
+
+#: meta_generator_and_version_info_remover.php:66
+msgid ""
+"Remove Visual Composer generator tag (Applicable if Visual Composer / "
+"WPBakery Page Builder Plugin is used)"
+msgstr ""
+"Supprimer la balise de générateur Visual Composer (applicable si le plug-in "
+"Visual Composer / WPBakery Page Builder est utilisé)"
+
+#: meta_generator_and_version_info_remover.php:63
+msgid "Remove WordPress default meta generator tag"
+msgstr "Supprimer la balise WordPress default meta generator"
+
+#: meta_generator_and_version_info_remover.php:64
+msgid ""
+"Remove WPML generator tag (Applicable if WordPress Multilingual Plugin is "
+"used)"
+msgstr ""
+"Supprimer la balise du générateur WPML (applicable si WordPress Multilingual "
+"Plugin est utilisé)"
 
 #: meta_generator_and_version_info_remover.php:53
 msgid "Save changes"
@@ -106,7 +130,7 @@ msgstr ""
 msgid "Trusted since 2013"
 msgstr "Confiance depuis 2013"
 
-#: meta_generator_and_version_info_remover.php:64
+#: meta_generator_and_version_info_remover.php:67
 msgid "Version Info Remover Settings"
 msgstr "Version info Remover paramètres"
 
