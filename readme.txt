@@ -1,12 +1,12 @@
 === Meta Generator and Version Info Remover ===
 Contributors: gurudeb, alex83web
-Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
+Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator
+Donate link: https://www.paypal.me/pankajkumarmondal
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 4.4.1
+Stable tag: 5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,8 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove Visual Composer / WPBakery Page Builder Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
-<li>Exclude files from version info removal process (by providing comma separated file names)</li></ul>
+<li>Exclude files from version info removal process (by providing comma separated file names)</li>
+<li>Remove Yoast SEO comments</li></ul>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
@@ -43,7 +44,7 @@ Following languages are supported currently:
 
 If you want to help with translations please provide localized file in your language. Use the template file (.pot) inside the 'lang' folder, and contact me via Support forum once your localization is ready.
 
-If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank"><strong>Donate</strong></a>.
+If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.me/pankajkumarmondal" target="_blank"><strong>Donate</strong></a>.
 
 == Installation ==
 
@@ -68,6 +69,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 5.0 =
+* Added: Yoast SEO comments removal.
 
 = 4.4.1 =
 * Updated: Language translations.

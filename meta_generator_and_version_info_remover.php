@@ -1,13 +1,13 @@
 <?php
 /*
 Plugin Name: Meta Generator and Version Info Remover
-Plugin URI: http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-remover.html
+Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Description: This plugin will remove the version information that gets appended to enqueued style and script URLs. It will also remove the Meta Generator in the head and in RSS feeds. Adds a bit of obfuscation to hide the WordPress version number and generator tag that many sniffers detect automatically from view source. But always remember to keep your WordPress updated.
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator
-Version: 4.4.1
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments
+Version: 5.0
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -45,7 +45,7 @@ class Meta_generator_and_version_info_remover {
                     </p>
                     <!-- Donation link -->
                     <p>
-                        <a style="text-decoration: none; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center;" href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=896L8TENMKZWS" target="_blank"><img src="<?php echo plugins_url('icons/paypal.png', __FILE__) ?>" alt="Donate" /> <?php _e('Support development of this plugin &gt;', 'meta-generator-and-version-info-remover') ?></a>
+                        <a style="text-decoration: none; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center;" href="https://www.paypal.me/pankajkumarmondal" target="_blank"><img src="<?php echo plugins_url('icons/paypal.png', __FILE__) ?>" alt="Donate" /> <?php _e('Support development of this plugin &gt;', 'meta-generator-and-version-info-remover') ?></a>
                     </p>
                     <p><?php _e('You can donate any amount you want', 'meta-generator-and-version-info-remover'); ?></p>
                 </div>
@@ -68,6 +68,8 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_exclude_css', __('Enter CSS/JS file names to exclude from version removal (comma separated list)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
+        add_settings_section('pkm_view_source_comments_remover_section', __('View Source Comments Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
+        add_settings_field('pkm_comments_remover_yoast_seo_checkbox', __('Remove Yoast SEO comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_yoast_seo_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
     }
     
     public function pkm_meta_generator_and_version_info_remover_callback() {
@@ -113,6 +115,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_version_info_remover_script_exclude_css() {
         ?>
         <textarea placeholder="<?php _e('Enter comma separated list of file names (CSS/JS files) to exclude them from version removal process. Version info will be kept for these files.', 'meta-generator-and-version-info-remover'); ?>" name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_exclude_css]" rows="7" cols="60" style="resize:none;"><?php if (isset($this->options['pkm_version_info_remover_script_exclude_css'])) { echo $this->options['pkm_version_info_remover_script_exclude_css']; } ?></textarea>
+        <?php
+    }
+
+    public function pkm_comments_remover_yoast_seo_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_yoast_seo_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_comments_remover_yoast_seo_checkbox'] ); ?> />
         <?php
     }
 }
@@ -169,6 +177,24 @@ if ( isset($options['pkm_visual_composer_generator_remover_enable_checkbox']) &&
 }
 
 /**
+ * Hook into the Yoast SEO comments.
+ */
+if ( isset($options['pkm_comments_remover_yoast_seo_checkbox']) && ($options['pkm_comments_remover_yoast_seo_checkbox'] == 1) ) {
+    function remove_yoast_seo_comments_fn() {
+        if ( ! class_exists( 'WPSEO_Frontend' ) ) {
+            return;
+        }
+        $instance = WPSEO_Frontend::get_instance();
+        // To ensure that future version of the plugin does not cause any problem
+        if ( ! method_exists( $instance, 'debug_mark') ) {
+            return;
+        }
+        remove_action( 'wpseo_head', array( $instance, 'debug_mark' ), 2 );
+    }
+    add_action('template_redirect', 'remove_yoast_seo_comments_fn', 9999);
+}
+
+/**
  *  remove wp version param from any enqueued scripts (using wp_enqueue_script()) or styles (using wp_enqueue_style()). But first check the list of user defined excluded CSS/JS files... Those files will be skipped and version information will be kept.
  */
 function pkm_remove_appended_version_script_style( $target_url ) {
@@ -222,7 +248,8 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_visual_composer_generator_remover_enable_checkbox' => 1,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
-        'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' )
+        'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
+        'pkm_comments_remover_yoast_seo_checkbox'               => 1
     );
 
     if ( is_admin() ) {
