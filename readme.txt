@@ -3,10 +3,10 @@ Contributors: gurudeb, alex83web
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 5.0
+Stable tag: 5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,8 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
-<li>Remove Yoast SEO comments</li></ul>
+<li>Remove Yoast SEO comments</li>
+<li>Remove Google Analytics (MonsterInsights) comments</li></ul>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
@@ -62,6 +63,10 @@ Yes! You can exclude any script/css files by providing the file names in comma s
 
 Not at all! It will cause no problem with WordPress update process.
 
+= After plugin update do I need to do anything? =
+
+Please go to plugin settings: Dashboard > Settings > Meta Generator and Version Info Remover. Check if all the relevant checkboxes are enabled.
+
 == Screenshots ==
 
 1. Setting page
@@ -69,6 +74,9 @@ Not at all! It will cause no problem with WordPress update process.
 3. View source demo
 
 == Changelog ==
+
+= 5.1 =
+* Added: Google Analytics (MonsterInsights) comments removal.
 
 = 5.0 =
 * Added: Yoast SEO comments removal.

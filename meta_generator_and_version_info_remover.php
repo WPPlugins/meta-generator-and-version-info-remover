@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments
-Version: 5.0
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
+Version: 5.1
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -70,6 +70,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_version_info_remover_script_exclude_css', __('Enter CSS/JS file names to exclude from version removal (comma separated list)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_section('pkm_view_source_comments_remover_section', __('View Source Comments Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_comments_remover_yoast_seo_checkbox', __('Remove Yoast SEO comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_yoast_seo_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
+        add_settings_field('pkm_comments_remover_monsterinsights_checkbox', __('Remove Google Analytics (MonsterInsights) comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_monsterinsights_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
     }
     
     public function pkm_meta_generator_and_version_info_remover_callback() {
@@ -121,6 +122,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_comments_remover_yoast_seo_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_yoast_seo_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_comments_remover_yoast_seo_checkbox'] ); ?> />
+        <?php
+    }
+
+    public function pkm_comments_remover_monsterinsights_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_monsterinsights_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_comments_remover_monsterinsights_checkbox'] ); ?> />
         <?php
     }
 }
@@ -195,6 +202,32 @@ if ( isset($options['pkm_comments_remover_yoast_seo_checkbox']) && ($options['pk
 }
 
 /**
+ * Hook into the Google Analytics (MonsterInsights) comments.
+ */
+if ( isset($options['pkm_comments_remover_monsterinsights_checkbox']) && ($options['pkm_comments_remover_monsterinsights_checkbox'] == 1) ) {
+    function rgamc_active( $plugin ) {
+        $network_active = false;
+        if ( is_multisite() ) {
+            $plugins = get_site_option( 'active_sitewide_plugins' );
+            if ( isset( $plugins[$plugin] ) ) {
+                $network_active = true;
+            }
+        }
+        return in_array( $plugin, get_option( 'active_plugins' ) ) || $network_active;
+    }
+    if ( rgamc_active( 'google-analytics-for-wordpress/googleanalytics.php' ) || rgamc_active( 'google-analytics-premium/googleanalytics.php' ) ) {
+        add_action('get_header',function (){
+            ob_start(function ($o) {
+                return preg_replace('/\n?<.*?monsterinsights.*?>/mi','',$o);
+            });
+        });
+        add_action('wp_head',function (){
+            ob_end_flush();
+        }, 999);
+    }
+}
+
+/**
  *  remove wp version param from any enqueued scripts (using wp_enqueue_script()) or styles (using wp_enqueue_style()). But first check the list of user defined excluded CSS/JS files... Those files will be skipped and version information will be kept.
  */
 function pkm_remove_appended_version_script_style( $target_url ) {
@@ -249,7 +282,8 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
-        'pkm_comments_remover_yoast_seo_checkbox'               => 1
+        'pkm_comments_remover_yoast_seo_checkbox'               => 1,
+        'pkm_comments_remover_monsterinsights_checkbox'         => 1
     );
 
     if ( is_admin() ) {
