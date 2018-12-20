@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
-Version: 5.1
+Version: 5.1.1
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -79,37 +79,37 @@ class Meta_generator_and_version_info_remover {
 
     public function pkm_meta_generator_remover_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_meta_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_meta_generator_remover_enable_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_meta_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_meta_generator_remover_enable_checkbox']) && $this->options['pkm_meta_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
     public function pkm_wpml_generator_remover_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_wpml_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_wpml_generator_remover_enable_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_wpml_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_wpml_generator_remover_enable_checkbox']) && $this->options['pkm_wpml_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
     public function pkm_revslider_generator_remover_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_revslider_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_revslider_generator_remover_enable_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_revslider_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_revslider_generator_remover_enable_checkbox']) && $this->options['pkm_revslider_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
     public function pkm_visual_composer_generator_remover_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_visual_composer_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_visual_composer_generator_remover_enable_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_visual_composer_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_visual_composer_generator_remover_enable_checkbox']) && $this->options['pkm_visual_composer_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
     public function pkm_version_info_remover_style_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_style_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_version_info_remover_style_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_style_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_version_info_remover_style_checkbox']) && $this->options['pkm_version_info_remover_style_checkbox']) ); ?> />
         <?php
     }
 
     public function pkm_version_info_remover_script_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_version_info_remover_script_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_version_info_remover_script_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_version_info_remover_script_checkbox']) && $this->options['pkm_version_info_remover_script_checkbox']) ); ?> />
         <?php
     }
 
@@ -121,13 +121,13 @@ class Meta_generator_and_version_info_remover {
 
     public function pkm_comments_remover_yoast_seo_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_yoast_seo_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_comments_remover_yoast_seo_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_yoast_seo_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_yoast_seo_checkbox']) && $this->options['pkm_comments_remover_yoast_seo_checkbox']) ); ?> />
         <?php
     }
 
     public function pkm_comments_remover_monsterinsights_checkbox_setting() {
         ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_monsterinsights_checkbox]" type="checkbox" value="1"<?php checked( 1 == $this->options['pkm_comments_remover_monsterinsights_checkbox'] ); ?> />
+        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_monsterinsights_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_monsterinsights_checkbox']) && $this->options['pkm_comments_remover_monsterinsights_checkbox']) ); ?> />
         <?php
     }
 }
