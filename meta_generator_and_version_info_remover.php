@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
-Version: 5.1.1
+Version: 6.0
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -239,6 +239,10 @@ function pkm_remove_appended_version_script_style( $target_url ) {
         /* check if "ver=" argument exists in the url or not */
         if (strpos( $target_url, 'ver=' )) {
             $target_url = remove_query_arg( 'ver', $target_url );
+        }
+        /* check if "version=" argument exists in the url or not */
+        if (strpos( $target_url, 'version=' )) {
+            $target_url = remove_query_arg( 'version', $target_url );
         }
     }
     return $target_url;
