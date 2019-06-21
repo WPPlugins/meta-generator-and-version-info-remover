@@ -2,18 +2,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Meta Generator and Version Info Remover\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-10-28 08:45+0000\n"
-"PO-Revision-Date: 2018-10-28 09:57+0100\n"
-"Last-Translator: Passionlab <gestioneweb@passionlab.com>\n"
+"POT-Creation-Date: 2019-02-12 06:55+0000\n"
+"PO-Revision-Date: 2019-02-12 08:41+0100\n"
 "Language-Team: \n"
-"Language: de_DE\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.1.1\n"
+"X-Generator: Poedit 2.2.1\n"
+"X-Loco-Version: 2.2.0; wp-5.0.3\n"
+"Last-Translator: \n"
+"Language: de\n"
 
-#: meta_generator_and_version_info_remover.php:115
+#: meta_generator_and_version_info_remover.php:118
 msgid ""
 "Enter comma separated list of file names (CSS/JS files) to exclude them from "
 "version removal process. Version info will be kept for these files."
@@ -30,17 +31,13 @@ msgstr ""
 "Geben Sie CSS/JS-Dateinamen ein, um von der Versions Entfernung "
 "auszuschließen (Komma-getrennte Liste)"
 
-#. URI of the plugin
-msgid ""
-"http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-"
-"remover.html"
-msgstr ""
-"http://pankajgurudeb.blogspot.com/2013/04/Meta-Generator-and-Version-Info-"
-"Remover.html"
-
 #. Author URI of the plugin
 msgid "http://pankajmondal.com"
 msgstr "http://pankajmondal.com"
+
+#. URI of the plugin
+msgid "https://wordpress.org/plugins/meta-generator-and-version-info-remover/"
+msgstr "https://wordpress.org/plugins/meta-generator-and-version-info-remover/"
 
 #. Name of the plugin
 #: meta_generator_and_version_info_remover.php:26
@@ -62,6 +59,10 @@ msgstr "Pankaj Kumar Mondal"
 #: meta_generator_and_version_info_remover.php:44
 msgid "Rate and review this plugin &gt;"
 msgstr "Bewerten und überprüfen Sie dieses Plugin &gt;"
+
+#: meta_generator_and_version_info_remover.php:73
+msgid "Remove Google Analytics (MonsterInsights) comments"
+msgstr "Entfernen Sie Kommentare zu Google Analytics (MonsterInsights)"
 
 #: meta_generator_and_version_info_remover.php:65
 msgid ""
@@ -99,6 +100,10 @@ msgstr ""
 "Remove WPML generator tag (Anwendbar, wenn WordPress Multilingual Plugin "
 "verwendet wird)"
 
+#: meta_generator_and_version_info_remover.php:72
+msgid "Remove Yoast SEO comments"
+msgstr "Entfernen Sie Yoast SEO-Kommentare"
+
 #: meta_generator_and_version_info_remover.php:53
 msgid "Save changes"
 msgstr "Änderungen speichern"
@@ -133,6 +138,10 @@ msgstr "Vertraute seit 2013"
 #: meta_generator_and_version_info_remover.php:67
 msgid "Version Info Remover Settings"
 msgstr "Meta-Generator und Versions-Info-Entferner-Einstellungen"
+
+#: meta_generator_and_version_info_remover.php:71
+msgid "View Source Comments Remover Settings"
+msgstr "Entfernen Sie die Einstellungen der Einstellungen im CodeE"
 
 #: meta_generator_and_version_info_remover.php:50
 msgid "You can donate any amount you want"

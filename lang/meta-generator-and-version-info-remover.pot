@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Meta Generator and Version Info Remover\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-10-28 08:45+0000\n"
+"POT-Creation-Date: 2019-02-12 06:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -12,9 +12,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.2.0; wp-5.0.3"
 
-#: meta_generator_and_version_info_remover.php:115
+#: meta_generator_and_version_info_remover.php:118
 msgid ""
 "Enter comma separated list of file names (CSS/JS files) to exclude them from "
 "version removal process. Version info will be kept for these files."
@@ -26,14 +27,12 @@ msgid ""
 "list)"
 msgstr ""
 
-#. URI of the plugin
-msgid ""
-"http://pankajgurudeb.blogspot.com/2013/04/meta-generator-and-version-info-"
-"remover.html"
-msgstr ""
-
 #. Author URI of the plugin
 msgid "http://pankajmondal.com"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://wordpress.org/plugins/meta-generator-and-version-info-remover/"
 msgstr ""
 
 #. Name of the plugin
@@ -55,6 +54,10 @@ msgstr ""
 
 #: meta_generator_and_version_info_remover.php:44
 msgid "Rate and review this plugin &gt;"
+msgstr ""
+
+#: meta_generator_and_version_info_remover.php:73
+msgid "Remove Google Analytics (MonsterInsights) comments"
 msgstr ""
 
 #: meta_generator_and_version_info_remover.php:65
@@ -87,6 +90,10 @@ msgid ""
 "used)"
 msgstr ""
 
+#: meta_generator_and_version_info_remover.php:72
+msgid "Remove Yoast SEO comments"
+msgstr ""
+
 #: meta_generator_and_version_info_remover.php:53
 msgid "Save changes"
 msgstr ""
@@ -114,6 +121,10 @@ msgstr ""
 
 #: meta_generator_and_version_info_remover.php:67
 msgid "Version Info Remover Settings"
+msgstr ""
+
+#: meta_generator_and_version_info_remover.php:71
+msgid "View Source Comments Remover Settings"
 msgstr ""
 
 #: meta_generator_and_version_info_remover.php:50
