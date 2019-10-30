@@ -3,10 +3,10 @@ Contributors: gurudeb, alex83web
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
 Requires at least: 3.0
 Tested up to: 5.2
-Stable tag: 6.0.1
+Stable tag: 6.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ You can enable/disable each removal options from admin dashboard:
 <ul><li>Remove WordPress Meta Generator Tag</li>
 <li>Remove WPML (WordPress Multilingual Plugin) Meta Generator Tag</li>
 <li>Remove Slider Revolution Meta Generator Tag</li>
-<li>Remove Visual Composer / WPBakery Page Builder Meta Generator Tag</li>
+<li>Remove WPBakery Page Builder Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
@@ -75,6 +75,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 
 == Changelog ==
 
+= 6.0.2 =
+* Updated: PHP notice fix for screen_icon.
+
 = 6.0.1 =
 * Updated: Language translations.
 
@@ -94,7 +97,7 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 * Updated: Language translations.
 
 = 4.4 =
-* Added: Visual Composer / WPBakery Page Builder Meta Generator Removal.
+* Added: WPBakery Page Builder Meta Generator Removal.
 
 = 4.3 =
 * Added: Slider Revolution Meta Generator Removal.

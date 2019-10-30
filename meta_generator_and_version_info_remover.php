@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, visual composer, visual composer generator, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
-Version: 6.0.1
+Version: 6.0.2
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -29,7 +29,7 @@ class Meta_generator_and_version_info_remover {
     public static function pkm_display_options_page() {
         ?>
         <div class="wrap">
-            <?php screen_icon(); ?>
+            <?php if ( function_exists('screen_icon') ) { screen_icon(); } ?>
             <h2><?php _e('Meta Generator and Version Info Remover Settings', 'meta-generator-and-version-info-remover'); ?></h2>
             <p style="font-size: 16px; background: #f9d527; padding: 5px 25px; display: inline-block; font-weight: bold; border-radius: 20px;"><?php _e('Trusted since 2013', 'meta-generator-and-version-info-remover'); ?></p><img src="<?php echo plugins_url('icons/trust.png', __FILE__) ?>" alt="" />
             <form method="post" action="options.php">
@@ -172,7 +172,7 @@ if ( isset($options['pkm_revslider_generator_remover_enable_checkbox']) && ($opt
 }
 
 /**
- * Hook into the Visual Composer / WPBakery Page Builder generator.
+ * Hook into the WPBakery Page Builder generator.
  */
 if ( isset($options['pkm_visual_composer_generator_remover_enable_checkbox']) && ($options['pkm_visual_composer_generator_remover_enable_checkbox'] == 1) ) {
     add_action('init', 'visual_composer_generator_remover_fn', 100);
