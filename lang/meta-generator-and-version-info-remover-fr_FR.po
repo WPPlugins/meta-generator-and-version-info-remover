@@ -82,11 +82,11 @@ msgstr "Supprimer la version de StyleSheet (fichiers CSS)"
 
 #: meta_generator_and_version_info_remover.php:66
 msgid ""
-"Remove Visual Composer generator tag (Applicable if Visual Composer / "
+"Remove WPBakery Page Builder generator tag (Applicable if "
 "WPBakery Page Builder Plugin is used)"
 msgstr ""
-"Supprimer la balise de générateur Visual Composer (applicable si le plug-in "
-"Visual Composer / WPBakery Page Builder est utilisé)"
+"Supprimer la balise de générateur WPBakery Page Builder (applicable si le plug-in "
+"WPBakery Page Builder est utilisé)"
 
 #: meta_generator_and_version_info_remover.php:63
 msgid "Remove WordPress default meta generator tag"

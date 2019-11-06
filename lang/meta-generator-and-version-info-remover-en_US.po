@@ -81,10 +81,10 @@ msgstr "Remove version from stylesheet (CSS files)"
 
 #: meta_generator_and_version_info_remover.php:66
 msgid ""
-"Remove Visual Composer generator tag (Applicable if Visual Composer / "
+"Remove WPBakery Page Builder generator tag (Applicable if "
 "WPBakery Page Builder Plugin is used)"
 msgstr ""
-"Remove Visual Composer generator tag (Applicable if Visual Composer / "
+"Remove WPBakery Page Builder generator tag (Applicable if "
 "WPBakery Page Builder Plugin is used)"
 
 #: meta_generator_and_version_info_remover.php:63

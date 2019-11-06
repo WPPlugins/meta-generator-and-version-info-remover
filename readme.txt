@@ -6,7 +6,7 @@ Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
 Requires at least: 3.0
 Tested up to: 5.2
-Stable tag: 6.0.2
+Stable tag: 6.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 6.0.3 =
+* Updated: Supported generator name.
 
 = 6.0.2 =
 * Updated: PHP notice fix for screen_icon.
