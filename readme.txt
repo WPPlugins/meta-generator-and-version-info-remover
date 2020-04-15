@@ -1,12 +1,12 @@
 === Meta Generator and Version Info Remover ===
-Contributors: gurudeb, alex83web
+Contributors: gurudeb
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
 Requires at least: 3.0
-Tested up to: 5.2
-Stable tag: 6.0.3
+Tested up to: 5.4
+Stable tag: 6.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,18 +32,6 @@ You have any suggestions to make this plugin better? Please share your thoughts 
 Dashboard > Settings > Meta Generator and Version Info Remover
 
 This plugin is trusted since 2013.
-
-Language translations:
-
-Following languages are supported currently:
-<ul>
-<li>English</li>
-<li>Italian</li>
-<li>Spanish</li>
-<li>French</li>
-<li>German</li></ul>
-
-If you want to help with translations please provide localized file in your language. Use the template file (.pot) inside the 'lang' folder, and contact me via Support forum once your localization is ready.
 
 If you like this plugin, please rate and review this plugin. If you want to support development of this plugin, please <a href="https://www.paypal.me/pankajkumarmondal" target="_blank"><strong>Donate</strong></a>.
 
@@ -74,6 +62,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 6.0.4 =
+* Removed: Other language translation files to fix display errors.
 
 = 6.0.3 =
 * Updated: Supported generator name.
