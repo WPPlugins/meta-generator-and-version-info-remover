@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments
-Version: 6.2
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator
+Version: 7.0
 License: GPLv2 or later.
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -64,6 +64,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_wpml_generator_remover_enable_checkbox', __('Remove WPML generator tag (Applicable if WordPress Multilingual Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_wpml_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_revslider_generator_remover_enable_checkbox', __('Remove Slider Revolution generator tag (Applicable if Slider Revolution Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_revslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_visual_composer_generator_remover_enable_checkbox', __('Remove WPBakery Page Builder generator tag (Applicable if WPBakery Page Builder Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_visual_composer_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_edd_generator_remover_enable_checkbox', __('Remove Easy Digital Downloads generator tag (Applicable if Easy Digital Downloads Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_edd_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
@@ -98,6 +99,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_visual_composer_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_visual_composer_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_visual_composer_generator_remover_enable_checkbox']) && $this->options['pkm_visual_composer_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_edd_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_edd_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_edd_generator_remover_enable_checkbox']) && $this->options['pkm_edd_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
@@ -180,6 +187,16 @@ if ( isset($options['pkm_visual_composer_generator_remover_enable_checkbox']) &&
         if ( class_exists( 'Vc_Manager' ) || class_exists( 'Vc_Base' ) ) {
             remove_action('wp_head', array(visual_composer(), 'addMetaData'));
         }
+    }
+}
+
+/**
+ * Hook into the Easy Digital Downloads generator.
+ */
+if ( isset($options['pkm_edd_generator_remover_enable_checkbox']) && ($options['pkm_edd_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('wp_head', 'remove_edd_version_in_header_action', 8);
+    function remove_edd_version_in_header_action() {
+        remove_action( 'wp_head', 'edd_version_in_header' );
     }
 }
 
@@ -291,6 +308,7 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_wpml_generator_remover_enable_checkbox'            => 1,
         'pkm_revslider_generator_remover_enable_checkbox'       => 1,
         'pkm_visual_composer_generator_remover_enable_checkbox' => 1,
+        'pkm_edd_generator_remover_enable_checkbox'             => 1,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
