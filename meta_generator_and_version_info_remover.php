@@ -6,9 +6,11 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator
-Version: 7.0
-License: GPLv2 or later.
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator
+Version: 8.0
+Requires at least: 5.4
+Requires PHP: 5.6
+License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
@@ -65,6 +67,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_revslider_generator_remover_enable_checkbox', __('Remove Slider Revolution generator tag (Applicable if Slider Revolution Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_revslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_visual_composer_generator_remover_enable_checkbox', __('Remove WPBakery Page Builder generator tag (Applicable if WPBakery Page Builder Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_visual_composer_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_edd_generator_remover_enable_checkbox', __('Remove Easy Digital Downloads generator tag (Applicable if Easy Digital Downloads Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_edd_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_masterslider_generator_remover_enable_checkbox', __('Remove Master Slider generator tag (Applicable if Master Slider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_masterslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
@@ -105,6 +108,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_edd_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_edd_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_edd_generator_remover_enable_checkbox']) && $this->options['pkm_edd_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_masterslider_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_masterslider_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_masterslider_generator_remover_enable_checkbox']) && $this->options['pkm_masterslider_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
@@ -198,6 +207,73 @@ if ( isset($options['pkm_edd_generator_remover_enable_checkbox']) && ($options['
     function remove_edd_version_in_header_action() {
         remove_action( 'wp_head', 'edd_version_in_header' );
     }
+}
+
+/**
+ * Hook into the Master Slider generator.
+ */
+if ( isset($options['pkm_masterslider_generator_remover_enable_checkbox']) && ($options['pkm_masterslider_generator_remover_enable_checkbox'] == 1) ) {
+    if( ! function_exists( 'msp_remove_class_filter' ) ) {
+        function msp_remove_class_filter( $tag, $class_name = '', $method_name = '', $priority = 10 ) {
+            global $wp_filter;
+            // Check that filter actually exists first
+            if ( ! isset( $wp_filter[ $tag ] ) ) {
+                return FALSE;
+            }
+            if ( is_object( $wp_filter[ $tag ] ) && isset( $wp_filter[ $tag ]->callbacks ) ) {
+                // Create $fob object from filter tag, to use below
+                $fob       = $wp_filter[ $tag ];
+                $callbacks = &$wp_filter[ $tag ]->callbacks;
+            } else {
+                $callbacks = &$wp_filter[ $tag ];
+            }
+            // Exit if there aren't any callbacks for specified priority
+            if ( ! isset( $callbacks[ $priority ] ) || empty( $callbacks[ $priority ] ) ) {
+                return FALSE;
+            }
+            // Loop through each filter for the specified priority, looking for our class & method
+            foreach ( (array) $callbacks[ $priority ] as $filter_id => $filter ) {
+                // Filter should always be an array - array( $this, 'method' ), if not goto next
+                if ( ! isset( $filter['function'] ) || ! is_array( $filter['function'] ) ) {
+                    continue;
+                }
+                // If first value in array is not an object, it can't be a class
+                if ( ! is_object( $filter['function'][0] ) ) {
+                    continue;
+                }
+                // Method doesn't match the one we're looking for, goto next
+                if ( $filter['function'][1] !== $method_name ) {
+                    continue;
+                }
+                // Method matched, now let's check the Class
+                if ( get_class( $filter['function'][0] ) === $class_name ) {
+                    // WordPress 4.7+ use core remove_filter() since we found the class object
+                    if ( isset( $fob ) ) {
+                        // Handles removing filter, reseting callback priority keys mid-iteration, etc.
+                        $fob->remove_filter( $tag, $filter['function'], $priority );
+                    } else {
+                        // Use legacy removal process (pre 4.7)
+                        unset( $callbacks[ $priority ][ $filter_id ] );
+                        // and if it was the only filter in that priority, unset that priority
+                        if ( empty( $callbacks[ $priority ] ) ) {
+                            unset( $callbacks[ $priority ] );
+                        }
+                        // and if the only filter for that tag, set the tag to an empty array
+                        if ( empty( $callbacks ) ) {
+                            $callbacks = array();
+                        }
+                        // Remove this filter from merged_filters, which specifies if filters have been sorted
+                        unset( $GLOBALS['merged_filters'][ $tag ] );
+                    }
+                    return TRUE;
+                }
+            }
+            return FALSE;
+        }
+    }
+    add_action( 'plugins_loaded', function() {
+        msp_remove_class_filter( 'wp_head', 'MSP_Frontend_Assets', 'meta_generator' );
+    });
 }
 
 /**
@@ -309,6 +385,7 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_revslider_generator_remover_enable_checkbox'       => 1,
         'pkm_visual_composer_generator_remover_enable_checkbox' => 1,
         'pkm_edd_generator_remover_enable_checkbox'             => 1,
+        'pkm_masterslider_generator_remover_enable_checkbox'    => 1,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
