@@ -3,12 +3,11 @@ Contributors: gurudeb
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator
 Requires at least: 3.0
 Tested up to: 5.5
-Stable tag: 8.0
-Requires at least: 5.4
-Requires PHP: 5.6
+Stable tag: 9.0
+Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +24,7 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove WPBakery Page Builder Meta Generator Tag</li>
 <li>Remove Easy Digital Downloads Meta Generator Tag</li>
 <li>Remove Master Slider Meta Generator Tag</li>
+<li>Remove LayerSlider Meta Generator Tag</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
@@ -66,6 +66,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 9.0 =
+* Added: LayerSlider Meta Generator Removal.
 
 = 8.0 =
 * Added: Master Slider Meta Generator Removal.
