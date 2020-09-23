@@ -3,10 +3,10 @@ Contributors: gurudeb
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo
 Requires at least: 3.0
 Tested up to: 5.5
-Stable tag: 9.0
+Stable tag: 10.0
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -29,7 +29,9 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
 <li>Remove Yoast SEO comments</li>
-<li>Remove Google Analytics (MonsterInsights) comments</li></ul>
+<li>Remove Google Analytics (MonsterInsights) comments</li>
+<li>Remove Admin Bar WordPress Logo</li>
+<li>Remove Admin Login Page Logo</li></ul>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
@@ -61,11 +63,15 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 
 == Screenshots ==
 
-1. Setting page
+1. Settings page
 2. Settings page with a list of files (comma separated list) to exclude from version info removal process
 3. View source demo
 
 == Changelog ==
+
+= 10.0 =
+* Added: Admin Bar WordPress Logo Removal.
+* Added: Admin Login Page Logo Removal.
 
 = 9.0 =
 * Added: LayerSlider Meta Generator Removal.
