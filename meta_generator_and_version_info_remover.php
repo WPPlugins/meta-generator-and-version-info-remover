@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator
-Version: 11.0
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator
+Version: 12.0
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -69,6 +69,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_edd_generator_remover_enable_checkbox', __('Remove Easy Digital Downloads generator tag (Applicable if Easy Digital Downloads Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_edd_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_masterslider_generator_remover_enable_checkbox', __('Remove Master Slider generator tag (Applicable if Master Slider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_masterslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_layerslider_generator_remover_enable_checkbox', __('Remove LayerSlider generator tag (Applicable if Kreatura LayerSlider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_layerslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_sitekitbygoogle_generator_remover_enable_checkbox', __('Remove Site Kit by Google generator tag (Applicable if Site Kit by Google Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_sitekitbygoogle_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_divi_generator_remover_enable_checkbox', __('Remove Divi theme meta generator tag (Applicable if Divi theme is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_divi_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
@@ -125,6 +126,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_layerslider_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_layerslider_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_layerslider_generator_remover_enable_checkbox']) && $this->options['pkm_layerslider_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_sitekitbygoogle_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_sitekitbygoogle_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) && $this->options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
@@ -315,6 +322,20 @@ if ( isset($options['pkm_layerslider_generator_remover_enable_checkbox']) && ($o
 }
 
 /**
+ * Hook into the Site Kit by Google generator.
+ */
+if ( isset($options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) && ($options['pkm_sitekitbygoogle_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('get_header',function (){
+        ob_start(function ($o) {
+            return preg_replace('/\n?<.*?content="Site Kit by Google.*?>/mi','',$o);
+        });
+    });
+    add_action('wp_head',function (){
+        ob_end_flush();
+    }, 992);
+}
+
+/**
  * Hook into the Divi theme meta generator.
  */
 if ( isset($options['pkm_divi_generator_remover_enable_checkbox']) && ($options['pkm_divi_generator_remover_enable_checkbox'] == 1) ) {
@@ -469,6 +490,7 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_edd_generator_remover_enable_checkbox'             => 1,
         'pkm_masterslider_generator_remover_enable_checkbox'    => 1,
         'pkm_layerslider_generator_remover_enable_checkbox'     => 1,
+        'pkm_sitekitbygoogle_generator_remover_enable_checkbox' => 1,
         'pkm_ldivi_generator_remover_enable_checkbox'           => 0,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
