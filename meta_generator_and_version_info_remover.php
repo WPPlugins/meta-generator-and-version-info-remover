@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator
-Version: 12.0
+Version: 12.1
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -31,7 +31,6 @@ class Meta_generator_and_version_info_remover {
     public static function pkm_display_options_page() {
         ?>
         <div class="wrap">
-            <?php if ( function_exists('screen_icon') ) { screen_icon(); } ?>
             <h2><?php _e('Meta Generator and Version Info Remover Settings', 'meta-generator-and-version-info-remover'); ?></h2>
             <p style="font-size: 16px; background: #f9d527; padding: 5px 25px; display: inline-block; font-weight: bold; border-radius: 20px;"><?php _e('Trusted since 2013', 'meta-generator-and-version-info-remover'); ?></p><img src="<?php echo plugins_url('icons/trust.png', __FILE__) ?>" alt="" />
             <form method="post" action="options.php">
