@@ -5,8 +5,8 @@ Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator
 Requires at least: 3.0
-Tested up to: 5.6
-Stable tag: 12.1
+Tested up to: 5.8
+Stable tag: 12.2
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -27,6 +27,7 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove LayerSlider Meta Generator Tag</li>
 <li>Remove Site Kit by Google Meta Generator Tag</li>
 <li>Remove Divi Theme Meta Generator Tag (By default disabled; if required enable from Settings)</li>
+<li>Remove WP Admin Footer Version & Thank You Note (By default disabled; if required enable from Settings)</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
@@ -70,6 +71,10 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 12.2 =
+* Added: Admin Footer Version Removal.
+* Added: Admin Footer Thank You Text Removal.
 
 = 12.1 =
 * Removed: Deprecated screen_icon function.
