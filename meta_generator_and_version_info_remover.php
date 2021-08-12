@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator
-Version: 12.2
+Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
+Version: 13.0
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -77,6 +77,7 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_version_info_remover_script_exclude_css', __('Enter CSS/JS file names to exclude from version removal (comma separated list)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_section('pkm_view_source_comments_remover_section', __('View Source Comments Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_comments_remover_yoast_seo_checkbox', __('Remove Yoast SEO comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_yoast_seo_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
+        add_settings_field('pkm_comments_remover_wprocket_checkbox', __('Remove WP Rocket comments backlink and mention', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_wprocket_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
         add_settings_field('pkm_comments_remover_monsterinsights_checkbox', __('Remove Google Analytics (MonsterInsights) comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_monsterinsights_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
         add_settings_section('pkm_logo_remover_section', __('Logo Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_bar_wordpress_logo_checkbox', __('Remove Admin Bar WordPress Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_bar_wp_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
@@ -168,6 +169,12 @@ class Meta_generator_and_version_info_remover {
     public function pkm_comments_remover_yoast_seo_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_yoast_seo_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_yoast_seo_checkbox']) && $this->options['pkm_comments_remover_yoast_seo_checkbox']) ); ?> />
+        <?php
+    }
+
+    public function pkm_comments_remover_wprocket_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_wprocket_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_wprocket_checkbox']) && $this->options['pkm_comments_remover_wprocket_checkbox']) ); ?> />
         <?php
     }
 
@@ -386,6 +393,13 @@ if ( isset($options['pkm_comments_remover_yoast_seo_checkbox']) && ($options['pk
 }
 
 /**
+ * Hook into the WP Rocket comments.
+ */
+if ( isset($options['pkm_comments_remover_wprocket_checkbox']) && ($options['pkm_comments_remover_wprocket_checkbox'] == 1) ) {
+    define('WP_ROCKET_WHITE_LABEL_FOOTPRINT', true);
+}
+
+/**
  * Hook into the Google Analytics (MonsterInsights) comments.
  */
 if ( isset($options['pkm_comments_remover_monsterinsights_checkbox']) && ($options['pkm_comments_remover_monsterinsights_checkbox'] == 1) ) {
@@ -511,6 +525,7 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_version_info_remover_script_checkbox'              => 1,
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
         'pkm_comments_remover_yoast_seo_checkbox'               => 1,
+        'pkm_comments_remover_wprocket_checkbox'                => 1,
         'pkm_comments_remover_monsterinsights_checkbox'         => 1,
         'pkm_admin_bar_wordpress_logo_checkbox'                 => 0,
         'pkm_admin_login_page_logo_checkbox'                    => 0
