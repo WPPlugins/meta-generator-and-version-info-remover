@@ -6,7 +6,7 @@ Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
 Requires at least: 3.0
 Tested up to: 5.8
-Stable tag: 13.0
+Stable tag: 13.1
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -72,6 +72,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 13.1 =
+* Updated: Google Analytics (MonsterInsights) comments removal.
 
 = 13.0 =
 * Added: WP Rocket comments backlink and mention removal.

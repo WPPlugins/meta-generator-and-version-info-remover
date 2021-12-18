@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
-Version: 13.0
+Version: 13.1
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -416,7 +416,7 @@ if ( isset($options['pkm_comments_remover_monsterinsights_checkbox']) && ($optio
     if ( rgamc_active( 'google-analytics-for-wordpress/googleanalytics.php' ) || rgamc_active( 'google-analytics-premium/googleanalytics.php' ) ) {
         add_action('get_header',function (){
             ob_start(function ($o) {
-                return preg_replace('/\n?<.*?monsterinsights.*?>/mi','',$o);
+                return preg_replace('/\n?<.*?monsterinsights .*?>/mi','',$o);
             });
         });
         add_action('wp_head',function (){
