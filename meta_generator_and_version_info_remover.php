@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
-Version: 13.1
+Version: 14.0
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -82,6 +82,9 @@ class Meta_generator_and_version_info_remover {
         add_settings_section('pkm_logo_remover_section', __('Logo Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_bar_wordpress_logo_checkbox', __('Remove Admin Bar WordPress Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_bar_wp_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
         add_settings_field('pkm_admin_login_page_logo_checkbox', __('Remove Admin Login Page Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_login_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
+        add_settings_section('pkm_text_remover_section', __('Text Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
+        add_settings_field('pkm_admin_login_wordpress_text_checkbox', __('Remove WordPress Text from Admin Login Page Title', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_login_wp_text_checkbox_setting'), __FILE__, 'pkm_text_remover_section');
+        add_settings_field('pkm_admin_title_wp_text_checkbox', __('Remove WordPress Text from Admin Pages\' Titles', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_title_wp_wp_text_setting'), __FILE__, 'pkm_text_remover_section');
     }
     
     public function pkm_meta_generator_and_version_info_remover_callback() {
@@ -193,6 +196,18 @@ class Meta_generator_and_version_info_remover {
     public function pkm_admin_login_logo_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_admin_login_page_logo_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_admin_login_page_logo_checkbox']) && $this->options['pkm_admin_login_page_logo_checkbox']) ); ?> />
+        <?php
+    }
+
+    public function pkm_admin_login_wp_text_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_admin_login_wordpress_text_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_admin_login_wordpress_text_checkbox']) && $this->options['pkm_admin_login_wordpress_text_checkbox']) ); ?> />
+        <?php
+    }
+
+    public function pkm_admin_title_wp_wp_text_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_admin_title_wp_text_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_admin_title_wp_text_checkbox']) && $this->options['pkm_admin_title_wp_text_checkbox']) ); ?> />
         <?php
     }
 }
@@ -495,6 +510,26 @@ if ( isset($options['pkm_admin_login_page_logo_checkbox']) && ($options['pkm_adm
     add_action('login_enqueue_scripts', 'remove_wordpress_logo_in_login');
 }
 
+/**
+ * Hook into the Admin Login WordPress Text.
+ */
+if ( isset($options['pkm_admin_login_wordpress_text_checkbox']) && ($options['pkm_admin_login_wordpress_text_checkbox'] == 1) ) {
+    function custom_admin_login_title($admin_title, $title) {
+        return get_bloginfo('name').' &bull; '.$title;
+    }
+    add_filter('login_title', 'custom_admin_login_title', 10, 2);
+}
+
+/**
+ * Hook into the Admin Title WordPress Text.
+ */
+if ( isset($options['pkm_admin_title_wp_text_checkbox']) && ($options['pkm_admin_title_wp_text_checkbox'] == 1) ) {
+    function custom_admin_page_title($admin_title, $title) {
+        return get_bloginfo('name').' &bull; '.$title;
+    }
+    add_filter('admin_title', 'custom_admin_page_title', 10, 2);
+}
+
 add_action('admin_menu', 'pkm_meta_generator_add_options_page_function');
 
 function pkm_meta_generator_add_options_page_function() {
@@ -528,7 +563,9 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_comments_remover_wprocket_checkbox'                => 1,
         'pkm_comments_remover_monsterinsights_checkbox'         => 1,
         'pkm_admin_bar_wordpress_logo_checkbox'                 => 0,
-        'pkm_admin_login_page_logo_checkbox'                    => 0
+        'pkm_admin_login_page_logo_checkbox'                    => 0,
+        'pkm_admin_login_wordpress_text_checkbox'               => 1,
+        'pkm_admin_title_wp_text_checkbox'                      => 1
     );
 
     if ( is_admin() ) {
