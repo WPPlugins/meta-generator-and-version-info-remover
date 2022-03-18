@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
-Version: 14.0
+Version: 14.0.1
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -358,7 +358,7 @@ if ( isset($options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) &&
             return preg_replace('/\n?<.*?content="Site Kit by Google.*?>/mi','',$o);
         });
     });
-    add_action('wp_head',function (){
+    add_action('shutdown',function (){
         ob_end_flush();
     }, 992);
 }
@@ -372,7 +372,7 @@ if ( isset($options['pkm_divi_generator_remover_enable_checkbox']) && ($options[
             return preg_replace('/\n?<.*?content="Divi v.*?>/mi','',$o);
         });
     });
-    add_action('wp_head',function (){
+    add_action('shutdown',function (){
         ob_end_flush();
     }, 990);
 }
@@ -434,7 +434,7 @@ if ( isset($options['pkm_comments_remover_monsterinsights_checkbox']) && ($optio
                 return preg_replace('/\n?<.*?monsterinsights .*?>/mi','',$o);
             });
         });
-        add_action('wp_head',function (){
+        add_action('shutdown',function (){
             ob_end_flush();
         }, 999);
     }
