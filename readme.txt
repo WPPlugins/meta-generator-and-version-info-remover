@@ -6,7 +6,7 @@ Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
 Requires at least: 3.0
 Tested up to: 5.9
-Stable tag: 14.0.1
+Stable tag: 14.0.2
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -74,6 +74,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 14.0.2 =
+* Updated: OB Flush null check added.
 
 = 14.0.1 =
 * Updated: OB Flush Hook from wp_head to shutdown.
