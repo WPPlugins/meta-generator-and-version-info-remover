@@ -5,8 +5,8 @@ Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
 Requires at least: 3.0
-Tested up to: 5.9
-Stable tag: 14.0.2
+Tested up to: 6.1
+Stable tag: 15.0
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +37,8 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove Admin Bar WordPress Logo</li>
 <li>Remove Admin Login Page Logo</li>
 <li>Remove WordPress Text from Admin Login Page Title</li>
-<li>Remove WordPress Text from Admin Pages' Titles</li></ul>
+<li>Remove WordPress Text from Admin Pages' Titles</li>
+<li>Remove Admin Dashboard Help Tab</li></ul>
 
 You have any suggestions to make this plugin better? Please share your thoughts in the support thread.
 
@@ -74,6 +75,9 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 15.0 =
+* Added: Remove Admin Dashboard Help Tab.
 
 = 14.0.2 =
 * Updated: OB Flush null check added.
