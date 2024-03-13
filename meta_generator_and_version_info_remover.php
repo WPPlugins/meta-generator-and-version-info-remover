@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
-Version: 15.0
+Version: 15.1
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -509,6 +509,14 @@ if ( isset($options['pkm_admin_bar_wordpress_logo_checkbox']) && ($options['pkm_
  * Hook into the Admin Login Page Logo.
  */
 if ( isset($options['pkm_admin_login_page_logo_checkbox']) && ($options['pkm_admin_login_page_logo_checkbox'] == 1) ) {
+    function pkm_modify_login_headerurl_defaults($login_header_url) { 
+        return site_url(); 
+    }
+    add_filter( "login_headerurl", "pkm_modify_login_headerurl_defaults", 10, 1 );
+    function pkm_modify_login_headertext_defaults($login_header_url) { 
+        return get_bloginfo( 'name' ); 
+    }
+    add_filter( "login_headertext", "pkm_modify_login_headertext_defaults", 10, 1 );
     function remove_wordpress_logo_in_login() { ?>
         <style type="text/css">
             body.login div#login h1 a {
