@@ -3,10 +3,10 @@ Contributors: gurudeb
 Plugin URI: https://wordpress.org/plugins/meta-generator-and-version-info-remover/
 Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
+Tags: meta generator, security, remove, version, meta
 Requires at least: 3.0
-Tested up to: 6.4
-Stable tag: 15.1
+Tested up to: 6.7
+Stable tag: 16.0
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -27,6 +27,10 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove LayerSlider Meta Generator Tag</li>
 <li>Remove Site Kit by Google Meta Generator Tag</li>
 <li>Remove Divi Theme Meta Generator Tag (By default disabled; if required enable from Settings)</li>
+<li>Remove Image Placeholders Meta Generator Tag</li>
+<li>Remove Performance Lab Meta Generator Tag</li>
+<li>Remove Performant Translations Meta Generator Tag</li>
+<li>Remove WEBP Uploads (Modern Image Formats) Meta Generator Tag</li>
 <li>Remove WP Admin Footer Version & Thank You Note (By default disabled; if required enable from Settings)</li>
 <li>Remove Version from Stylesheet</li>
 <li>Remove Version from Script</li>
@@ -75,6 +79,12 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 16.0 =
+* Added: Image Placeholders Meta Generator Removal.
+* Added: Performance Lab Meta Generator Removal.
+* Added: Performant Translations Meta Generator Removal.
+* Added: WEBP Uploads (Modern Image Formats) Meta Generator Removal.
 
 = 15.1 =
 * Added: Remove 'Powered by WordPress' from Admin Login Page source code.

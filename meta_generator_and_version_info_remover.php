@@ -6,8 +6,8 @@ Description: This plugin will remove the version information that gets appended 
 Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
-Tags: remove, version, generator, security, meta, appended version, css ver, js ver, meta generator, wpml, wpml generator,  wpml generator tag, slider revolution, slider revolution generator tag, page builder, page builder generator, optimized, yoast seo, yoast seo comments, monsterinsights comments, google analytics comments, easy digital downloads generator, master slider generator, layerslider generator, admin bar logo, login logo, divi generator, site kit by google generator, wp rocket backlink
-Version: 15.1
+Tags: meta generator, security, remove, version, meta
+Version: 16.0
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -70,21 +70,29 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_layerslider_generator_remover_enable_checkbox', __('Remove LayerSlider generator tag (Applicable if Kreatura LayerSlider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_layerslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_sitekitbygoogle_generator_remover_enable_checkbox', __('Remove Site Kit by Google generator tag (Applicable if Site Kit by Google Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_sitekitbygoogle_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_divi_generator_remover_enable_checkbox', __('Remove Divi theme meta generator tag (Applicable if Divi theme is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_divi_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_image_placeholders_generator_remover_enable_checkbox', __('Remove Image Placeholders meta generator tag (Applicable if Image Placeholders plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_image_placeholders_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_performance_lab_generator_remover_enable_checkbox', __('Remove Performance Lab meta generator tag (Applicable if Performance Lab plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_performance_lab_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_performant_translations_generator_remover_enable_checkbox', __('Remove Performant Translations meta generator tag (Applicable if Performant Translations plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_performant_translations_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+        add_settings_field('pkm_webp_uploads_generator_remover_enable_checkbox', __('Remove WEBP Uploads meta generator tag (Applicable if Modern Image Formats plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_webp_uploads_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
+
         add_settings_section('pkm_meta_generator_and_version_info_remover_section', __('Version Info Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_version_info_remover_admin_footer_checkbox', __('Remove WP Admin Footer Version & Thank You Note', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_admin_footer_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_style_checkbox', __('Remove version from stylesheet (CSS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_style_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_checkbox', __('Remove version from script (JS files)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_checkbox_setting'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
         add_settings_field('pkm_version_info_remover_script_exclude_css', __('Enter CSS/JS file names to exclude from version removal (comma separated list)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_version_info_remover_script_exclude_css'), __FILE__, 'pkm_meta_generator_and_version_info_remover_section');
+
         add_settings_section('pkm_view_source_comments_remover_section', __('View Source Comments Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_comments_remover_yoast_seo_checkbox', __('Remove Yoast SEO comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_yoast_seo_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
         add_settings_field('pkm_comments_remover_wprocket_checkbox', __('Remove WP Rocket comments backlink and mention', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_wprocket_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
         add_settings_field('pkm_comments_remover_monsterinsights_checkbox', __('Remove Google Analytics (MonsterInsights) comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_monsterinsights_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
+
         add_settings_section('pkm_logo_remover_section', __('Logo Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_bar_wordpress_logo_checkbox', __('Remove Admin Bar WordPress Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_bar_wp_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
         add_settings_field('pkm_admin_login_page_logo_checkbox', __('Remove Admin Login Page Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_login_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
         add_settings_section('pkm_text_remover_section', __('Text Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_login_wordpress_text_checkbox', __('Remove WordPress Text from Admin Login Page Title', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_login_wp_text_checkbox_setting'), __FILE__, 'pkm_text_remover_section');
         add_settings_field('pkm_admin_title_wp_text_checkbox', __('Remove WordPress Text from Admin Pages\' Titles', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_title_wp_wp_text_setting'), __FILE__, 'pkm_text_remover_section');
+
         add_settings_section('pkm_additional_options_section', __('Additional Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_dashboard_help_tab_checkbox', __('Remove Admin Dashboard Help Tab', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_dashboard_help_tab_checkbox_setting'), __FILE__, 'pkm_additional_options_section');
     }
@@ -144,6 +152,30 @@ class Meta_generator_and_version_info_remover {
     public function pkm_divi_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_divi_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_divi_generator_remover_enable_checkbox']) && $this->options['pkm_divi_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_image_placeholders_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_image_placeholders_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_image_placeholders_generator_remover_enable_checkbox']) && $this->options['pkm_image_placeholders_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_performance_lab_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_performance_lab_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_performance_lab_generator_remover_enable_checkbox']) && $this->options['pkm_performance_lab_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_performant_translations_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_performant_translations_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_performant_translations_generator_remover_enable_checkbox']) && $this->options['pkm_performant_translations_generator_remover_enable_checkbox']) ); ?> />
+        <?php 
+    }
+
+    public function pkm_webp_uploads_generator_remover_checkbox_setting() {
+        ?>
+        <input name="meta_generator_and_version_info_remover_options[pkm_webp_uploads_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_webp_uploads_generator_remover_enable_checkbox']) && $this->options['pkm_webp_uploads_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
@@ -390,6 +422,46 @@ if ( isset($options['pkm_divi_generator_remover_enable_checkbox']) && ($options[
 }
 
 /**
+ * Hook into the Image Placeholders plugin meta generator.
+ */
+if ( isset($options['pkm_image_placeholders_generator_remover_enable_checkbox']) && ($options['pkm_image_placeholders_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('plugins_loaded', 'pkm_remove_image_placeholders_generator');
+    function pkm_remove_image_placeholders_generator() {
+        remove_action('wp_head', 'dominant_color_render_generator');
+    }
+}
+
+/**
+ * Hook into the Performance Lab plugin meta generator.
+ */
+if ( isset($options['pkm_performance_lab_generator_remover_enable_checkbox']) && ($options['pkm_performance_lab_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('plugins_loaded', 'pkm_remove_perflab_render_generator');
+    function pkm_remove_perflab_render_generator() {
+        remove_action('wp_head', 'perflab_render_generator');
+    }
+}
+
+/**
+ * Hook into the Performant Translations plugin meta generator.
+ */
+if ( isset($options['pkm_performant_translations_generator_remover_enable_checkbox']) && ($options['pkm_performant_translations_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('plugins_loaded', 'pkm_remove_performant_translations_generator');
+    function pkm_remove_performant_translations_generator() {
+        remove_action('wp_head', array( 'Performant_Translations', 'add_generator_tag' ));
+    }
+}
+
+/**
+ * Hook into the Modern Image Formats plugin meta generator.
+ */
+if ( isset($options['pkm_webp_uploads_generator_remover_enable_checkbox']) && ($options['pkm_webp_uploads_generator_remover_enable_checkbox'] == 1) ) {
+    add_action('plugins_loaded', 'pkm_remove_webp_uploads_generator');
+    function pkm_remove_webp_uploads_generator() {
+        remove_action('wp_head', 'webp_uploads_render_generator');
+    }
+}
+
+/**
  * Hook into the Admin Footer Version and Thank You Note.
  */
 if ( isset($options['pkm_version_info_remover_admin_footer_checkbox']) && ($options['pkm_version_info_remover_admin_footer_checkbox'] == 1) ) {
@@ -588,6 +660,10 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_layerslider_generator_remover_enable_checkbox'     => 1,
         'pkm_sitekitbygoogle_generator_remover_enable_checkbox' => 1,
         'pkm_divi_generator_remover_enable_checkbox'            => 0,
+        'pkm_image_placeholders_generator_remover_enable_checkbox' => 1,
+        'pkm_performance_lab_generator_remover_enable_checkbox' => 1,
+        'pkm_performant_translations_generator_remover_enable_checkbox' => 1,
+        'pkm_webp_uploads_generator_remover_enable_checkbox'    => 1,
         'pkm_version_info_remover_admin_footer_checkbox'        => 0,
         'pkm_version_info_remover_style_checkbox'               => 1,
         'pkm_version_info_remover_script_checkbox'              => 1,
