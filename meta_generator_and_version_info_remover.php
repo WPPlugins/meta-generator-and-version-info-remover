@@ -7,7 +7,7 @@ Text Domain: meta-generator-and-version-info-remover
 Author: Pankaj Kumar Mondal
 Author URI: http://pankajmondal.com
 Tags: meta generator, security, remove, version, meta
-Version: 17.1
+Version: 18.0
 Requires at least: 3.0
 Requires PHP: 5.3
 License: GPLv2 or later
@@ -68,8 +68,6 @@ class Meta_generator_and_version_info_remover {
         add_settings_field('pkm_edd_generator_remover_enable_checkbox', __('Remove Easy Digital Downloads generator tag (Applicable if Easy Digital Downloads Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_edd_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_masterslider_generator_remover_enable_checkbox', __('Remove Master Slider generator tag (Applicable if Master Slider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_masterslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_layerslider_generator_remover_enable_checkbox', __('Remove LayerSlider generator tag (Applicable if Kreatura LayerSlider Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_layerslider_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
-        add_settings_field('pkm_sitekitbygoogle_generator_remover_enable_checkbox', __('Remove Site Kit by Google generator tag (Applicable if Site Kit by Google Plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_sitekitbygoogle_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
-        add_settings_field('pkm_divi_generator_remover_enable_checkbox', __('Remove Divi theme meta generator tag (Applicable if Divi theme is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_divi_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_elementor_generator_remover_enable_checkbox', __('Remove Elementor Website Builder meta generator tag (Applicable if Elementor Website Builder is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_elementor_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_image_placeholders_generator_remover_enable_checkbox', __('Remove Image Placeholders meta generator tag (Applicable if Image Placeholders plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_image_placeholders_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
         add_settings_field('pkm_performance_lab_generator_remover_enable_checkbox', __('Remove Performance Lab meta generator tag (Applicable if Performance Lab plugin is used)', 'meta-generator-and-version-info-remover'), array($this, 'pkm_performance_lab_generator_remover_checkbox_setting'), __FILE__, 'pkm_meta_generator_remover_section');
@@ -85,7 +83,6 @@ class Meta_generator_and_version_info_remover {
         add_settings_section('pkm_view_source_comments_remover_section', __('View Source Comments Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_comments_remover_yoast_seo_checkbox', __('Remove Yoast SEO comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_yoast_seo_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
         add_settings_field('pkm_comments_remover_wprocket_checkbox', __('Remove WP Rocket comments backlink and mention', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_wprocket_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
-        add_settings_field('pkm_comments_remover_monsterinsights_checkbox', __('Remove Google Analytics (MonsterInsights) comments', 'meta-generator-and-version-info-remover'), array($this, 'pkm_comments_remover_monsterinsights_checkbox_setting'), __FILE__, 'pkm_view_source_comments_remover_section');
 
         add_settings_section('pkm_logo_remover_section', __('Logo Remover Settings', 'meta-generator-and-version-info-remover'), array($this, 'pkm_meta_generator_and_version_info_remover_callback'), __FILE__);
         add_settings_field('pkm_admin_bar_wordpress_logo_checkbox', __('Remove Admin Bar WordPress Logo', 'meta-generator-and-version-info-remover'), array($this, 'pkm_admin_bar_wp_logo_checkbox_setting'), __FILE__, 'pkm_logo_remover_section');
@@ -141,18 +138,6 @@ class Meta_generator_and_version_info_remover {
     public function pkm_layerslider_generator_remover_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_layerslider_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_layerslider_generator_remover_enable_checkbox']) && $this->options['pkm_layerslider_generator_remover_enable_checkbox']) ); ?> />
-        <?php 
-    }
-
-    public function pkm_sitekitbygoogle_generator_remover_checkbox_setting() {
-        ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_sitekitbygoogle_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) && $this->options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) ); ?> />
-        <?php 
-    }
-
-    public function pkm_divi_generator_remover_checkbox_setting() {
-        ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_divi_generator_remover_enable_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_divi_generator_remover_enable_checkbox']) && $this->options['pkm_divi_generator_remover_enable_checkbox']) ); ?> />
         <?php 
     }
 
@@ -219,12 +204,6 @@ class Meta_generator_and_version_info_remover {
     public function pkm_comments_remover_wprocket_checkbox_setting() {
         ?>
         <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_wprocket_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_wprocket_checkbox']) && $this->options['pkm_comments_remover_wprocket_checkbox']) ); ?> />
-        <?php
-    }
-
-    public function pkm_comments_remover_monsterinsights_checkbox_setting() {
-        ?>
-        <input name="meta_generator_and_version_info_remover_options[pkm_comments_remover_monsterinsights_checkbox]" type="checkbox" value="1"<?php checked( 1 == (isset($this->options['pkm_comments_remover_monsterinsights_checkbox']) && $this->options['pkm_comments_remover_monsterinsights_checkbox']) ); ?> />
         <?php
     }
 
@@ -397,38 +376,6 @@ if ( isset($options['pkm_layerslider_generator_remover_enable_checkbox']) && ($o
 }
 
 /**
- * Hook into the Site Kit by Google generator.
- */
-if ( isset($options['pkm_sitekitbygoogle_generator_remover_enable_checkbox']) && ($options['pkm_sitekitbygoogle_generator_remover_enable_checkbox'] == 1) ) {
-    add_action('get_header',function (){
-        ob_start(function ($o) {
-            return preg_replace('/\n?<.*?content="Site Kit by Google.*?>/mi','',$o);
-        });
-    });
-    add_action('shutdown',function (){
-        if (ob_get_length() > 0) {
-            ob_end_flush();
-        }
-    }, 992);
-}
-
-/**
- * Hook into the Divi theme meta generator.
- */
-if ( isset($options['pkm_divi_generator_remover_enable_checkbox']) && ($options['pkm_divi_generator_remover_enable_checkbox'] == 1) ) {
-    add_action('get_header',function (){
-        ob_start(function ($o) {
-            return preg_replace('/\n?<.*?content="Divi v.*?>/mi','',$o);
-        });
-    });
-    add_action('shutdown',function (){
-        if (ob_get_length() > 0) {
-            ob_end_flush();
-        }
-    }, 990);
-}
-
-/**
  * Hook into the Elementor Website Builder meta generator.
  */
 if ( isset($options['pkm_elementor_generator_remover_enable_checkbox']) && ($options['pkm_elementor_generator_remover_enable_checkbox'] == 1) ) {
@@ -518,34 +465,6 @@ if ( isset($options['pkm_comments_remover_yoast_seo_checkbox']) && ($options['pk
  */
 if ( isset($options['pkm_comments_remover_wprocket_checkbox']) && ($options['pkm_comments_remover_wprocket_checkbox'] == 1) ) {
     define('WP_ROCKET_WHITE_LABEL_FOOTPRINT', true);
-}
-
-/**
- * Hook into the Google Analytics (MonsterInsights) comments.
- */
-if ( isset($options['pkm_comments_remover_monsterinsights_checkbox']) && ($options['pkm_comments_remover_monsterinsights_checkbox'] == 1) ) {
-    function rgamc_active( $plugin ) {
-        $network_active = false;
-        if ( is_multisite() ) {
-            $plugins = get_site_option( 'active_sitewide_plugins' );
-            if ( isset( $plugins[$plugin] ) ) {
-                $network_active = true;
-            }
-        }
-        return in_array( $plugin, get_option( 'active_plugins' ) ) || $network_active;
-    }
-    if ( rgamc_active( 'google-analytics-for-wordpress/googleanalytics.php' ) || rgamc_active( 'google-analytics-premium/googleanalytics.php' ) ) {
-        add_action('get_header',function (){
-            ob_start(function ($o) {
-                return preg_replace('/\n?<.*?monsterinsights .*?>/mi','',$o);
-            });
-        });
-        add_action('shutdown',function (){
-            if (ob_get_length() > 0) {
-                ob_end_flush();
-            }
-        }, 999);
-    }
 }
 
 /**
@@ -680,8 +599,6 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_edd_generator_remover_enable_checkbox'             => 1,
         'pkm_masterslider_generator_remover_enable_checkbox'    => 1,
         'pkm_layerslider_generator_remover_enable_checkbox'     => 1,
-        'pkm_sitekitbygoogle_generator_remover_enable_checkbox' => 1,
-        'pkm_divi_generator_remover_enable_checkbox'            => 0,
         'pkm_elementor_generator_remover_enable_checkbox'       => 0,
         'pkm_image_placeholders_generator_remover_enable_checkbox' => 1,
         'pkm_performance_lab_generator_remover_enable_checkbox' => 1,
@@ -693,7 +610,6 @@ function meta_generator_and_version_info_remover_defaults() {
         'pkm_version_info_remover_script_exclude_css'           => ( isset($current_options['pkm_version_info_remover_script_exclude_css']) ? $current_options['pkm_version_info_remover_script_exclude_css'] : '' ),
         'pkm_comments_remover_yoast_seo_checkbox'               => 1,
         'pkm_comments_remover_wprocket_checkbox'                => 1,
-        'pkm_comments_remover_monsterinsights_checkbox'         => 1,
         'pkm_admin_bar_wordpress_logo_checkbox'                 => 0,
         'pkm_admin_login_page_logo_checkbox'                    => 0,
         'pkm_admin_login_wordpress_text_checkbox'               => 1,

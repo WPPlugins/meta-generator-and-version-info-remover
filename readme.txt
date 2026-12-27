@@ -5,8 +5,8 @@ Author URI: http://pankajmondal.com
 Donate link: https://www.paypal.me/pankajkumarmondal
 Tags: meta generator, security, remove, version, meta
 Requires at least: 3.0
-Tested up to: 6.8
-Stable tag: 17.1
+Tested up to: 7.2
+Stable tag: 18.0
 Requires PHP: 5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -25,8 +25,6 @@ You can enable/disable each removal options from admin dashboard:
 <li>Remove Easy Digital Downloads Meta Generator Tag</li>
 <li>Remove Master Slider Meta Generator Tag</li>
 <li>Remove LayerSlider Meta Generator Tag</li>
-<li>Remove Site Kit by Google Meta Generator Tag</li>
-<li>Remove Divi Theme Meta Generator Tag (By default disabled; if required enable from Settings)</li>
 <li>Remove Elementor Website Builder Meta Generator Tag (By default disabled; if required enable from Settings)</li>
 <li>Remove Image Placeholders Meta Generator Tag</li>
 <li>Remove Performance Lab Meta Generator Tag</li>
@@ -38,7 +36,6 @@ You can enable/disable each removal options from admin dashboard:
 <li>Exclude files from version info removal process (by providing comma separated file names)</li>
 <li>Remove Yoast SEO comments</li>
 <li>Remove WP Rocket comments backlink and mention</li>
-<li>Remove Google Analytics (MonsterInsights) comments</li>
 <li>Remove Admin Bar WordPress Logo</li>
 <li>Remove Admin Login Page Logo</li>
 <li>Remove WordPress Text from Admin Login Page Title</li>
@@ -80,6 +77,12 @@ Please go to plugin settings: Dashboard > Settings > Meta Generator and Version 
 3. View source demo
 
 == Changelog ==
+
+= 18.0 =
+* Updated: Performance improvement by removing few options that caused performance issues in some websites.
+* Removed: Divi Theme Meta Generator Removal.
+* Removed: Site Kit by Google Meta Generator Removal.
+* Removed: Google Analytics (MonsterInsights) comments removal.
 
 = 17.1 =
 * Updated: Elementor Website Builder Meta Generator Removal code updated.
